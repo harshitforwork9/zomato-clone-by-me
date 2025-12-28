@@ -1,0 +1,388 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* ROOT COLORS */
+:root {
+    --zomato-red: #e23744;
+    --dark-red: #b81f2b;
+    --white: #ffffff;
+    --black: #1c1c1c;
+    --light-gray: #f8f8f8;
+}
+
+/* BODY */
+body {
+    background-color: var(--white);
+    color: var(--black);
+}
+
+/* HEADER */
+header {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    padding: 20px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 20;
+}
+
+header .logo img {
+    height: 30px;
+}
+
+header ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+header ul li a {
+    text-decoration: none;
+    color: var(--white);
+    font-size: 15px;
+}
+
+header ul li a:hover {
+    color: #ffd6d9;
+}
+
+/* MAIN */
+main {
+    width: 100%;
+}
+
+/* HERO SECTION */
+main section:first-child {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+/* VIDEO BACKGROUND */
+.bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: -2;
+}
+
+/* OVERLAY */
+main section:first-child::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: -1;
+}
+
+/* HERO CONTENT */
+main section:first-child img {
+    width: 280px;
+    margin-bottom: 20px;
+}
+
+main section:first-child p {
+    color: var(--white);
+    font-size: 36px;
+    margin-bottom: 30px;
+}
+
+main section:first-child input {
+    width: 60%;
+    max-width: 600px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+    outline: none;
+}
+
+main section:first-child input:focus {
+    box-shadow: 0 0 0 3px rgba(226, 55, 68, 0.4);
+}
+
+/* INFO SECTION */
+.info {
+    background-color: var(--light-gray);
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.info h2 {
+    font-size: 32px;
+    color: var(--black);
+    margin-bottom: 15px;
+}
+
+.info p {
+    max-width: 700px;
+    margin: 0 auto 50px;
+    color: #555;
+    font-size: 16px;
+}
+
+/* FEATURES */
+.features {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: var(--white);
+    padding: 30px;
+    width: 260px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+.card i {
+    font-size: 60px;
+    color: var(--zomato-red);
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: var(--zomato-red);
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #666;
+}
+
+/* FOOTER */
+footer {
+    background-color: #f8f8f8;
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+    color: #666;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    header {
+        padding: 20px;
+    }
+
+    header ul {
+        gap: 15px;
+    }
+
+    main section:first-child p {
+        font-size: 26px;
+    }
+
+    main section:first-child input {
+        width: 90%;
+    }
+
+    .bg-video {
+        display: none;
+    }
+
+    main section:first-child {
+        background: linear-gradient(
+            rgba(0,0,0,0.6),
+            rgba(0,0,0,0.6)
+        ),
+        url("img/fallback.jpg") center/cover no-repeat;
+    }
+}
+header .logo img,
+main section:first-child img {
+    filter: brightness(0) invert(1);
+}
+/* SECTION */
+.about {
+    background: #ffffff;
+    padding: 120px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 1800px;
+    margin: auto;
+    height: 500px;
+    position: relative;
+    border-radius: 40px;
+}
+
+/* CENTER CONTENT */
+.content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    max-width: 700px;
+    z-index: 5;
+}
+
+.content h2 {
+    font-size: 52px;
+    font-weight: 600;
+    color: #ef4f5f; /* Zomato red */
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.content p {
+    font-size: 18px;
+    color: #5a5a5a;
+    line-height: 1.6;
+}
+
+/* CURVED LINES */
+.curve {
+    position: absolute;
+    width: 100%;
+    opacity: 0.9;
+}
+
+.left-curve {
+    left: -80%;
+    top: -400px;
+}
+
+.right-curve {
+    right: -80%;
+    top: -40%;
+}
+
+/* FOOD IMAGES */
+.food {
+    position: absolute;
+    width: 220px;
+    border-radius: 16px;
+    z-index: 4;
+}
+
+.burger {
+    left: 10%;
+    top: 0%;
+}
+
+.momos {
+    right: 10%;
+    top: -10%;
+}
+
+.pizza {
+    right: 12%;
+    bottom: 10%;
+}
+
+/* SMALL DECOR ELEMENTS */
+.leaf {
+    position: absolute;
+    width: 40px;
+    opacity: 0.9;
+}
+
+.leaf-1 {
+    top: 0%;
+    left: 30%;
+    transform: rotate(10deg);
+}
+
+.leaf-2 {
+    right: 10%;
+    top: 45%;
+    transform: rotate(45deg);
+}
+
+.leaf-3 {
+    bottom: 10%;
+    left: 20%;
+    transform: rotate(-10deg);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .container {
+        height: 420px;
+    }
+
+    .content h2 {
+        font-size: 36px;
+    }
+
+    .food {
+        width: 150px;
+    }
+
+    .curve {
+        display: none;
+    }
+}
+/* Stats main container */
+.stats-box {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    background: #ffffff;
+    padding: 20px 30px;
+    border-radius: 24px;
+
+    width: fit-content;
+    margin: 60px auto;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Each stat item */
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Text section */
+.stat-text h2 {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0;
+       color: rgb(89 99 120 / var(--tw-text-opacity, 1));
+}
+
+.stat-text p {
+    margin: 4px 0 0;
+    font-size: 16px;
+    color: #6b7280;
+}
+
+/* Icons */
+.stat-item img {
+    width: 40px;
+    height: 40px;
+}
+
+/* Divider line */
+.divider {
+    height: 50px;
+    width: 1px;
+    background-color: #e5e7eb;
+}
